@@ -32,11 +32,11 @@
 
         <HorizontalStackLayout Spacing="12">
             <Button
-                Text="Web back"
+                Text="Go to Web Login"
                 Command="{Binding WebBackCommand}" />
 
             <Button
-                Text="Web next"
+                Text="Go back to Web Home"
                 Command="{Binding WebNextCommand}" />
         </HorizontalStackLayout>
         
@@ -49,5 +49,10 @@
             >
 
         </HybridWebView>
+
+        <Button 
+            Text="Focus"
+            Command="{Binding FocusCommand}" />
+        
     </VerticalStackLayout>
 </ContentPage>
