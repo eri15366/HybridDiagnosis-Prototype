@@ -1,24 +1,26 @@
-﻿namespace HybridDiagnostics.Sample
+﻿
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
+
+namespace HybridDiagnostics.Sample
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
+        //[ObservableProperty]
+        public string SurveyName { get; set; } = "";
         public MainPage()
         {
             InitializeComponent();
+            BindingContext = this;
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        [RelayCommand]
+        private void PerformAction()
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            return;
+           
         }
+
     }
 }

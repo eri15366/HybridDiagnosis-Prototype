@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="HybridDiagnostics.Sample/HybridDiagnostics.Sample.csproj" />
+  <Folder Name="/Samples/">
+    <Project Path="HybridDiagnostics.Sample/HybridDiagnostics.Sample.csproj" />
+  </Folder>
+  <Project Path="HybridDiagnostics/HybridDiagnostics.csproj" Id="13152df6-04ba-4ed0-af86-12febaea679b" />
 </Solution>
