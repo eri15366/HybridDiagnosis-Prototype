@@ -32,4 +32,25 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
             [SurveyName],
             [WebJsonContext.Default.String]);
     }
+
+    // Commands for navigating in the web - Called on by native .NET code
+    [RelayCommand]
+    private async Task WebBackAsync()
+    {
+        await PerformWebNavigationAsync("back");
+    }
+
+    [RelayCommand]
+    private async Task WebNextAsync()
+    {
+        await PerformWebNavigationAsync("next");
+    }
+
+    private async Task PerformWebNavigationAsync(string action)
+    {
+        await hybridWebView.InvokeJavaScriptAsync(
+            "performHeaderAction",
+            [action],
+            [WebJsonContext.Default.String]);
+    }
 }

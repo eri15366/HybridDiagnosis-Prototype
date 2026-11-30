@@ -1,0 +1,45 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="HybridDiagnostics.Sample.LoginPage">
+
+    <Grid RowDefinitions="*,2*,*">
+
+        <Label
+            Grid.Row="0"
+            Text="Welcome"
+            FontSize="35"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Margin="0,0,0,30" 
+            FontAttributes="Bold"/>
+
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center"
+            HorizontalOptions="Center">
+
+            <Entry
+                x:Name="usernameEntry"
+                Placeholder="Username"
+                WidthRequest="300" />
+
+            <Entry
+                x:Name="passwordEntry"
+                Placeholder="Password"
+                IsPassword="True"
+                WidthRequest="300" />
+
+            <Button
+                Text="Open WebView"
+                Clicked="AttemptLoginOnClick"
+                WidthRequest="200"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

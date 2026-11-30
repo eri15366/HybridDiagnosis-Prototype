@@ -68,7 +68,22 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Resources\Raw\assets\LoginPage.xaml.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Remove="Resources\Raw\assets\LoginPage.xaml" />
+	</ItemGroup>
+
+	<ItemGroup>
 	  <Folder Include="NewFolder\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiAsset Include="LoginPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiAsset>
+	  <MauiAsset Include="LoginPage.xaml.cs" />
 	</ItemGroup>
 
 </Project>

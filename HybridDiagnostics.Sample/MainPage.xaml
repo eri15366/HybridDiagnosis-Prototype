@@ -30,6 +30,16 @@
         <Label x:Name="webMessageLabel"
                Text="Waiting for a message from the web" />
 
+        <HorizontalStackLayout Spacing="12">
+            <Button
+                Text="Web back"
+                Command="{Binding WebBackCommand}" />
+
+            <Button
+                Text="Web next"
+                Command="{Binding WebNextCommand}" />
+        </HorizontalStackLayout>
+        
         <HybridWebView
             x:Name="hybridWebView"
             FlowDirection="LeftToRight"
