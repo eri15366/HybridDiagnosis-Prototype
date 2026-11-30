@@ -1,4 +1,4 @@
-namespace HybridDiagnostics.Sample;
+namespace HybridDiagnostics.Sample.Web;
 
 public interface IWebMessageReceiver
 {

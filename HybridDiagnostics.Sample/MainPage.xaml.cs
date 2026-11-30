@@ -1,5 +1,6 @@
 ﻿
 using CommunityToolkit.Mvvm.Input;
+using HybridDiagnostics.Sample.Web;
 
 namespace HybridDiagnostics.Sample;
 
@@ -27,7 +28,7 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
     private async Task PerformActionAsync()
     {
         await hybridWebView.InvokeJavaScriptAsync(
-            "showMessage",
+            "showNativeMessage",
             [SurveyName],
             [WebJsonContext.Default.String]);
     }

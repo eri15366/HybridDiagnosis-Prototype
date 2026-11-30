@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>Hybrid </title>
     <script src="_framework/hybridwebview.js"></script>
+    <script src="navigation.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 <!--<body>
@@ -12,10 +13,36 @@
 <body>
     <h1>Web Playground</h1>
     <p id="nativeMessage">Waiting for a message from .NET</p>
+
     <label for="webMessage">Message to .NET:</label>
-    <input type="text" id="webMessage" />   
+    <input type="text" id="webMessage" />
+
     <button id="sendToNative" type="button">Send to .NET</button>
     <p id="sendStatus" role="status"></p>
+
+    <section id="homeScreen">
+        <h2>Home</h2>
+        <p>Navigate to the input screen</p>
+        <button type="button" onclick="performHeaderAction('next')">
+            Next
+        </button>
+
+    </section>
+
+    <section id="inputScreen" hidden>
+        <h2>Input</h2>
+        <label for="surveyNote">Survey note</label>
+        <input id="surveyNote" type="text" />
+
+        <button type="button" onclick="performHeaderAction('back')">
+            Back
+        </button>
+
+    </section>
+
+
 </body>
+
+
 
 </html>
