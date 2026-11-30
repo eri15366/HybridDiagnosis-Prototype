@@ -1,6 +1,15 @@
 ﻿
 
+function focusSurveyNote() {
+    const input = document.getElementById("surveyNote");
 
+    if (!input.checkVisibility()) return;
+
+    input.focus();
+    if (document.activeElement !== input) {
+        throw new Error("Survey note input did not receive DOM focus");
+    }
+}
 
 
 function showNativeMessage(message) {

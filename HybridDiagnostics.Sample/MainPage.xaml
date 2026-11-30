@@ -52,7 +52,7 @@
 
         <Button 
             Text="Focus"
-            Command="{Binding FocusCommand}" />
+            Command="{Binding FocusWebCommand}" />
         
     </VerticalStackLayout>
 </ContentPage>

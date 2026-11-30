@@ -53,4 +53,15 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
             [action],
             [WebJsonContext.Default.String]);
     }
+
+    [RelayCommand]
+    private async Task FocusWeb()
+    {
+        if (!hybridWebView.Focus())
+        {
+            throw new InvalidOperationException("The WebView could not receive native focus.");
+        }
+
+        await hybridWebView.InvokeJavaScriptAsync("focusSurveyNote", [], []);
+    }
 }
