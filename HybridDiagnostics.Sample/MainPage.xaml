@@ -26,6 +26,9 @@
         <Button
             Text="Do something"
             Command="{Binding PerformActionCommand}"/>
+        
+        <Label x:Name="webMessageLabel"
+               Text="Waiting for a message from the web" />
 
         <HybridWebView
             x:Name="hybridWebView"
