@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace HybridDiagnostics
+namespace HybridDiagnostics.src
 {
     // All the code in this file is included in all platforms.
     public class DiagnosticService

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace HybridDiagnostics
+namespace HybridDiagnostics.src
 {
     public enum Phase {  Started, Completed, Failed }
 
@@ -16,7 +16,7 @@ namespace HybridDiagnostics
 
         public string Operation { get; init; } = string.Empty;
 
-        public string CallId { get; init; } = string.Empty;
+        public Guid CallId { get; init; } = Guid.Empty;
 
         public Phase DiagnosticPhase { get; init; }
 
