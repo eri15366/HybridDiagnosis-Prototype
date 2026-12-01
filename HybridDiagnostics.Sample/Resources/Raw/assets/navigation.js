@@ -23,6 +23,7 @@ function getNavigationState() {
 function changePage(currentPageId, nextPageId) {
     document.getElementById(currentPageId).hidden = true;
     document.getElementById(nextPageId).hidden = false;
+    currentPage = nextPageId;
 
 }
 

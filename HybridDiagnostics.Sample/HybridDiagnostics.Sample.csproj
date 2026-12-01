@@ -65,6 +65,8 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
 
 		<MauiAsset Include="Resources\Web\**" LogicalName="web/assets/%(RecursiveDir)%(Filename)%(Extension)" /> <!-- Added to change index.html path in web view -->
+
+		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -80,10 +82,16 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiAsset Include="LoginPage.xaml">
+	  <MauiAsset Include="Pages\LoginPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiAsset>
-	  <MauiAsset Include="LoginPage.xaml.cs" />
+	  <MauiAsset Include="Pages\LoginPage.xaml.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Pages\AddSurveyPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	</ItemGroup>
 
 </Project>

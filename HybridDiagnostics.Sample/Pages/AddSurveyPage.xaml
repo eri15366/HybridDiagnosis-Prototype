@@ -1,0 +1,109 @@
+<ContentPage x:Class="HybridDiagnostics.Sample.AddSurveyPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Add Survey">
+
+    <ContentPage.Resources>
+        <x:Double x:Key="defaultLabelFontSize">22</x:Double>
+
+        <x:Double x:Key="defaultEntryFontSize">20</x:Double>
+
+        <Style x:Key="defaultLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="{StaticResource defaultLabelFontSize}"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="20">
+
+            <Label
+                Text="Create a Survey"
+                FontSize="35"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="Enter Survey name"
+                Style="{StaticResource defaultLabelStyle}" />
+
+            <Entry
+                Placeholder="Survey name"
+                Text="{Binding SurveyName}" 
+                FontSize="{StaticResource defaultEntryFontSize}" />
+
+            <Label
+                Text="Enter Survey Description"
+                Style="{StaticResource defaultLabelStyle}" />
+            
+            <Editor
+                Placeholder="Survey description"
+                Text="{Binding Description}"
+                HeightRequest="100" 
+                FontSize="{StaticResource defaultEntryFontSize}" />
+
+            <Label
+                Text="Questions"
+                Style="{StaticResource defaultLabelStyle}"
+                Margin="0,20,0,0" />
+
+            <Entry
+                Placeholder="Question name"
+                Text="{Binding QuestionName}"
+                FontSize="{StaticResource defaultEntryFontSize}"/>
+
+            <Label
+                Text="Enter Question Type"
+                Style="{StaticResource defaultLabelStyle}" />
+            
+            <Picker
+                ItemsSource="{Binding QuestionTypes}"
+                SelectedItem="{Binding SelectedQuestionType}" />
+
+            <Button
+                Text="+ Add question"
+                Command="{Binding AddQuestionCommand}" />
+
+            <CollectionView
+                ItemsSource="{Binding Questions}"
+                HeightRequest="250">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            Padding="10">
+
+                            <VerticalStackLayout>
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Text="{Binding Type}"
+                                    FontSize="12" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <Button
+                Text="Create Survey"
+                Command="{Binding CreateSurveyCommand}"
+                Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+
+
+    </ScrollView>
+
+</ContentPage>

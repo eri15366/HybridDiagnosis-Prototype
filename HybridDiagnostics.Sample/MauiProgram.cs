@@ -1,3 +1,4 @@
+using HybridDiagnostics.Sample.Data;
 using Microsoft.Extensions.Logging;
 
 namespace HybridDiagnostics.Sample
@@ -15,8 +16,13 @@ namespace HybridDiagnostics.Sample
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            builder.Services.AddSingleton<SurveyDatabase>();
+            builder.Services.AddSingleton<AddSurveyViewModel>();
+            builder.Services.AddTransient<SurveyListPage>();
+            builder.Services.AddTransient<AddSurveyPage>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();

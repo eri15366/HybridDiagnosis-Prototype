@@ -1,0 +1,44 @@
+using HybridDiagnostics.Sample.Data;
+using HybridDiagnostics.Sample.Models;
+using System.Collections.ObjectModel;
+
+namespace HybridDiagnostics.Sample;
+
+public partial class SurveyListPage : ContentPage
+{
+    public string Message { get; set; } = "default";
+
+    public ObservableCollection<Survey> Surveys { get; } = [];
+
+    private readonly SurveyDatabase database;
+
+    public SurveyListPage(SurveyDatabase database)
+    {
+        InitializeComponent();
+
+        this.database = database;
+
+        BindingContext = this;
+    }
+
+    public async void AddSurveyOnClick(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(AddSurveyPage));
+
+
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        var surveys = await database.GetSurveysAsync();
+
+        Surveys.Clear();
+
+        foreach (var survey in surveys)
+        {
+            Surveys.Add(survey);
+        }
+    }
+}

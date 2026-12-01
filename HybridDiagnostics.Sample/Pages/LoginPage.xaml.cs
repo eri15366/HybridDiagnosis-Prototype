@@ -7,16 +7,23 @@ public partial class LoginPage : ContentPage
 		InitializeComponent();
 	}
 
-	private async void OpenWebView()
+	private async Task OpenWebView()
+	{
+		await Shell.Current.GoToAsync(nameof(SurveyListPage));
+	}
+
+
+	private async void OpenExperimentView(object? sender, EventArgs e)
 	{
 		await Shell.Current.GoToAsync(nameof(MainPage));
 	}
 
-	private async void AttemptLoginOnClick(object sender, EventArgs e)
+	private async void AttemptLoginOnClick(object? sender, EventArgs e)
 	{
-		if (ValidateLogin()) { 
-            OpenWebView();
-        }
+		if (ValidateLogin())
+		{
+			await OpenWebView();
+		}
 	}
 
 	//  Function used for validation - hardcoded for POC

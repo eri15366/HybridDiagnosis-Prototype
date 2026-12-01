@@ -32,11 +32,20 @@
                 IsPassword="True"
                 WidthRequest="300" />
 
-            <Button
-                Text="Open WebView"
-                Clicked="AttemptLoginOnClick"
-                WidthRequest="200"
-                HorizontalOptions="Center" />
+
+            <HorizontalStackLayout Spacing="14">
+                <Button
+                    Text="Open WebView"
+                    Clicked="AttemptLoginOnClick"
+                    WidthRequest="200"
+                    HorizontalOptions="Center" />
+                <Button
+                    Text="Open Experiment"
+                    Clicked="OpenExperimentView"
+                    WidthRequest="200"
+                    HorizontalOptions="Center" />
+            </HorizontalStackLayout>
+            
 
         </VerticalStackLayout>
 
