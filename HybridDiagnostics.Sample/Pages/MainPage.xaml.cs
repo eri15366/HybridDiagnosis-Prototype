@@ -28,7 +28,7 @@ public partial class MainPage : ContentPage
         // The invocation generator needs an explicit type for the XAML-generated control.
         HybridWebView webView = hybridWebView;
 
-        webView.SetInvokeJavaScriptTarget<IWebMessageReceiver>(receiver, WebJsonContextContext.Default);
+        webView.SetInvokeJavaScriptTarget<IWebMessageReceiver>(receiver, WebJsonContext.Default);
     }
 
     public Task ReceiveMessageAsync(string message)

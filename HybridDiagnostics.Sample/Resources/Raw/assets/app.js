@@ -1,4 +1,4 @@
-﻿
+﻿// import { invokeDotNetTracked } from "./diagnostics.js";
 
 function focusSurveyNote() {
     const input = document.getElementById("surveyNote");
@@ -23,8 +23,10 @@ document.getElementById("sendToNative").addEventListener("click", async () => {
     const status = document.getElementById("sendStatus");
 
     try {
-        await window.HybridWebView.InvokeDotNet("ReceiveMessageAsync", [message]);
+        // await window.HybridWebView.InvokeDotNet("ReceiveMessageAsync", [message]);
+        await invokeDotNetTracked("ReceiveMessageAsync", [message]);
         status.textContent = "Message sent successfully.";
+
     } catch (error) {
         status.textContent = `Failed to send message: ${String(error)}`;
     }
