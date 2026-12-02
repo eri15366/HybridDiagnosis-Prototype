@@ -16,20 +16,20 @@ namespace HybridDiagnostics.src
 
         public Task InvokeDiagJavaScriptAsync(string functionName, object?[] parameters, JsonTypeInfo[] parameterTypes, HybridWebView hybridWebView)
         {
-            return TrackAsync(".NET -> js", functionName, () => hybridWebView.InvokeJavaScriptAsync(functionName, parameters, parameterTypes));
+            return TrackAsync(functionName, () => hybridWebView.InvokeJavaScriptAsync(functionName, parameters, parameterTypes));
         }
 
         // Overloaded operator for actions that do not return any result
-        public Task TrackAsync(string source, string operation, Func<Task> action)
+        public Task TrackAsync(string operation, Func<Task> action)
         {
-            return TrackAsync<bool>(source, operation, async () =>
+            return TrackAsync<bool>(operation, async () =>
             {
                 await action();
                 return true;
             });
         }
 
-        public async Task<T> TrackAsync<T>(string source, string operation, Func<Task<T>> action)
+        public async Task<T> TrackAsync<T>(string operation, Func<Task<T>> action)
         {
             var callId = Guid.NewGuid();
 
@@ -38,12 +38,12 @@ namespace HybridDiagnostics.src
             diagnosticService.Record(new DiagnosticEvent
             {
                 Timestamp = DateTimeOffset.UtcNow,
-                Source = source,
+                Source = ".NET -> js",
                 Operation = operation,
                 CallId = callId,
                 DiagnosticPhase = Phase.Started,
                 DiagnosticSeverity = Severity.Debug,
-                Message = $"Start from {source}"
+                Message = $"Start from .NET"
 
             });
             try
@@ -55,12 +55,12 @@ namespace HybridDiagnostics.src
                 diagnosticService.Record(new DiagnosticEvent
                 {
                     Timestamp = DateTimeOffset.UtcNow,
-                    Source = source,
+                    Source = ".NET -> js",
                     Operation = operation,
                     CallId = callId,
                     DiagnosticPhase = Phase.Completed,
                     DiagnosticSeverity = Severity.Debug,
-                    Message = $"Completed from {source}",
+                    Message = $"Completed from .NET",
                     ElapsedTime = timer.Elapsed
                 });
 
@@ -73,7 +73,7 @@ namespace HybridDiagnostics.src
                 diagnosticService.Record(new DiagnosticEvent
                 {
                     Timestamp = DateTimeOffset.UtcNow,
-                    Source = source,
+                    Source = ".NET -> js",
                     Operation = operation,
                     CallId = callId,
                     DiagnosticPhase = Phase.Failed,

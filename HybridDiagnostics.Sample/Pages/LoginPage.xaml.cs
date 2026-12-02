@@ -40,8 +40,9 @@ public partial class LoginPage : ContentPage
 
 	private async void TestEvent(object? sender, EventArgs e)
 	{
-        var service = new DiagnosticService();
-        var bridge = new DiagnosticBridge(service);
+		var service = IPlatformApplication.Current?.Services.GetRequiredService<DiagnosticService>() ?? throw new InvalidOperationException("Application services are unavailable.");
+
+		var bridge = new DiagnosticBridge(service);
 
         await bridge.TrackAsync(
             ".NET",
