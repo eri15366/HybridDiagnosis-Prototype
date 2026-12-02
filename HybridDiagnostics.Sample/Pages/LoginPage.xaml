@@ -41,7 +41,8 @@
                     HorizontalOptions="Center" />
                 <Button
                     Text="Open Experiment"
-                    Clicked="OpenExperimentView"
+                    
+                    Clicked="TestEvent"
                     WidthRequest="200"
                     HorizontalOptions="Center" />
             </HorizontalStackLayout>
@@ -52,3 +53,5 @@
     </Grid>
 
 </ContentPage>
+
+<!--Clicked="OpenExperimentView"-->

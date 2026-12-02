@@ -1,3 +1,5 @@
+using HybridDiagnostics.src;
+
 namespace HybridDiagnostics.Sample;
 
 public partial class LoginPage : ContentPage
@@ -35,4 +37,30 @@ public partial class LoginPage : ContentPage
 		}
 		return false;
 	}
+
+	private async void TestEvent(object? sender, EventArgs e)
+	{
+        var service = new DiagnosticService();
+        var bridge = new DiagnosticBridge(service);
+
+        await bridge.TrackAsync(
+            ".NET",
+            "TestDelay",
+            () => Task.Delay(1000));
+
+        var recordedEvents = service.Events;
+
+        try
+        {
+            await bridge.TrackAsync(".NET", "TestFailure", async () =>
+            {
+                await Task.Delay(100);
+                throw new InvalidOperationException("Deliberate test failure");
+            });
+        }
+        catch (InvalidOperationException ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+        }
+    }
 }

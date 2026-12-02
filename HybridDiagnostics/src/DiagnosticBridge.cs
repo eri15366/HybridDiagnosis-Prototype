@@ -1,5 +1,4 @@
-﻿using Java.Security;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,8 +13,17 @@ namespace HybridDiagnostics.src
             this.diagnosticService = diagnosticService;
         }
 
+        // Overloaded operator for actions that do not return any result
+        public Task TrackAsync(string source, string operation, Func<Task> action)
+        {
+            return TrackAsync<bool>(source, operation, async () =>
+            {
+                await action();
+                return true;
+            });
+        }
 
-        public async Task TrackAsync(string source, string operation, Func<Task> action)
+        public async Task<T> TrackAsync<T>(string source, string operation, Func<Task<T>> action)
         {
             var callId = Guid.NewGuid();
 
@@ -34,7 +42,7 @@ namespace HybridDiagnostics.src
             });
             try
             {
-                await action();
+                var result = await action();
 
                 timer.Stop();
 
@@ -49,6 +57,8 @@ namespace HybridDiagnostics.src
                     Message = $"Completed from {source}",
                     ElapsedTime = timer.Elapsed
                 });
+
+                return result;
             }
             catch (Exception ex)
             {
