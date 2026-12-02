@@ -40,28 +40,30 @@ public partial class LoginPage : ContentPage
 
 	private async void TestEvent(object? sender, EventArgs e)
 	{
-		var service = IPlatformApplication.Current?.Services.GetRequiredService<DiagnosticService>() ?? throw new InvalidOperationException("Application services are unavailable.");
+		//var service = IPlatformApplication.Current?.Services.GetRequiredService<DiagnosticService>() ?? throw new InvalidOperationException("Application services are unavailable.");
 
-		var bridge = new DiagnosticBridge(service);
+		//var bridge = new DiagnosticBridge(service);
 
-        await bridge.TrackAsync(
-            ".NET",
-            "TestDelay",
-            () => Task.Delay(1000));
+		var service = AppServices.GetRequiredService<DiagnosticService>();
+		var bridge = AppServices.GetRequiredService<DiagnosticBridge>();
 
-        var recordedEvents = service.Events;
+		await bridge.TrackAsync(
+			"TestDelay",
+			() => Task.Delay(1000));
 
-        try
-        {
-            await bridge.TrackAsync(".NET", "TestFailure", async () =>
-            {
-                await Task.Delay(100);
-                throw new InvalidOperationException("Deliberate test failure");
-            });
-        }
-        catch (InvalidOperationException ex)
-        {
-            System.Diagnostics.Debug.WriteLine(ex.Message);
-        }
-    }
+		var recordedEvents = service.Events;
+
+		try
+		{
+			await bridge.TrackAsync("TestFailure", async () =>
+			{
+				await Task.Delay(100);
+				throw new InvalidOperationException("Deliberate test failure");
+			});
+		}
+		catch (InvalidOperationException ex)
+		{
+			System.Diagnostics.Debug.WriteLine(ex.Message);
+		}
+	}		
 }

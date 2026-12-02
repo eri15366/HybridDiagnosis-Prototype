@@ -1,4 +1,5 @@
 using HybridDiagnostics.Sample.Data;
+using HybridDiagnostics.Sample.Web;
 using HybridDiagnostics.src;
 using Microsoft.Extensions.Logging;
 
@@ -24,6 +25,8 @@ namespace HybridDiagnostics.Sample
 
             builder.Services.AddSingleton<DiagnosticService>();
             builder.Services.AddTransient<DiagnosticBridge>();
+
+            builder.Services.AddTransient<WebMessageReceiver>();
 
 #if DEBUG
             builder.Logging.AddDebug();

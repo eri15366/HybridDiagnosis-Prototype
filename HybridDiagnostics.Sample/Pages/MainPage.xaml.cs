@@ -5,7 +5,7 @@ using HybridDiagnostics.src;
 
 namespace HybridDiagnostics.Sample;
 
-public partial class MainPage : ContentPage, IWebMessageReceiver
+public partial class MainPage : ContentPage
 {
     //[ObservableProperty]
     public string SurveyName { get; set; } = "";
@@ -21,9 +21,14 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
 
         BindingContext = this;
 
+        var receiver = AppServices.GetRequiredService<WebMessageReceiver>();
+
+        receiver.MessageHandler = ReceiveMessageAsync;
+
         // The invocation generator needs an explicit type for the XAML-generated control.
         HybridWebView webView = hybridWebView;
-        webView.SetInvokeJavaScriptTarget<IWebMessageReceiver>(this, WebJsonContext.Default);
+
+        webView.SetInvokeJavaScriptTarget<IWebMessageReceiver>(receiver, WebJsonContextContext.Default);
     }
 
     public Task ReceiveMessageAsync(string message)
