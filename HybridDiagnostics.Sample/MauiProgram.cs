@@ -1,4 +1,5 @@
 using HybridDiagnostics.Sample.Data;
+using HybridDiagnostics.src;
 using Microsoft.Extensions.Logging;
 
 namespace HybridDiagnostics.Sample
@@ -20,6 +21,9 @@ namespace HybridDiagnostics.Sample
             builder.Services.AddSingleton<AddSurveyViewModel>();
             builder.Services.AddTransient<SurveyListPage>();
             builder.Services.AddTransient<AddSurveyPage>();
+
+            builder.Services.AddSingleton<DiagnosticService>();
+            builder.Services.AddTransient<DiagnosticBridge>();
 
 #if DEBUG
             builder.Logging.AddDebug();

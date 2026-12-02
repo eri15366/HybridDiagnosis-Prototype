@@ -1,6 +1,7 @@
 ﻿
 using CommunityToolkit.Mvvm.Input;
 using HybridDiagnostics.Sample.Web;
+using HybridDiagnostics.src;
 
 namespace HybridDiagnostics.Sample;
 
@@ -9,9 +10,15 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
     //[ObservableProperty]
     public string SurveyName { get; set; } = "";
 
+    private readonly DiagnosticBridge diagnosticBridge;
+
     public MainPage()
     {
         InitializeComponent();
+
+        diagnosticBridge = IPlatformApplication.Current?.Services.GetRequiredService<DiagnosticBridge>() ?? throw new InvalidOperationException("Application services unavailable.");
+
+
         BindingContext = this;
 
         // The invocation generator needs an explicit type for the XAML-generated control.
@@ -27,10 +34,12 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
     [RelayCommand]
     private async Task PerformActionAsync()
     {
-        await hybridWebView.InvokeJavaScriptAsync(
-            "showNativeMessage",
-            [SurveyName],
-            [WebJsonContext.Default.String]);
+        //await hybridWebView.InvokeJavaScriptAsync(
+        //    "showNativeMessage",
+        //    [SurveyName],
+        //    [WebJsonContext.Default.String]);
+
+        await diagnosticBridge.InvokeDiagJavaScriptAsync("showNativeMessage", [SurveyName], [WebJsonContext.Default.String], hybridWebView);
     }
 
     // Commands for navigating in the web - Called on by native .NET code
@@ -48,10 +57,16 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
 
     private async Task PerformWebNavigationAsync(string action)
     {
-        await hybridWebView.InvokeJavaScriptAsync(
+        //await hybridWebView.InvokeJavaScriptAsync(
+        //    "performHeaderAction",
+        //    [action],
+        //    [WebJsonContext.Default.String]);
+
+        await diagnosticBridge.InvokeDiagJavaScriptAsync(
             "performHeaderAction",
             [action],
-            [WebJsonContext.Default.String]);
+            [WebJsonContext.Default.String],
+            hybridWebView);
     }
 
     [RelayCommand]
@@ -62,6 +77,6 @@ public partial class MainPage : ContentPage, IWebMessageReceiver
             throw new InvalidOperationException("The WebView could not receive native focus.");
         }
 
-        await hybridWebView.InvokeJavaScriptAsync("focusSurveyNote", [], []);
+        await diagnosticBridge.InvokeDiagJavaScriptAsync("focusSurveyNote", [], [], hybridWebView);
     }
 }

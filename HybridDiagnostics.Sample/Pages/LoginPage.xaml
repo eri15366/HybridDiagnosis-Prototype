@@ -31,6 +31,8 @@
                 Placeholder="Password"
                 IsPassword="True"
                 WidthRequest="300" />
+            
+
 
 
             <HorizontalStackLayout Spacing="14">
@@ -42,7 +44,7 @@
                 <Button
                     Text="Open Experiment"
                     
-                    Clicked="TestEvent"
+                    Clicked="OpenExperimentView"
                     WidthRequest="200"
                     HorizontalOptions="Center" />
             </HorizontalStackLayout>

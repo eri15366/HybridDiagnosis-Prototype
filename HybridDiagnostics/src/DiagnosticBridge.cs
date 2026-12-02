@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization.Metadata;
 
 namespace HybridDiagnostics.src
 {
@@ -11,6 +12,11 @@ namespace HybridDiagnostics.src
         public DiagnosticBridge(DiagnosticService diagnosticService)
         {
             this.diagnosticService = diagnosticService;
+        }
+
+        public Task InvokeDiagJavaScriptAsync(string functionName, object?[] parameters, JsonTypeInfo[] parameterTypes, HybridWebView hybridWebView)
+        {
+            return TrackAsync(".NET -> js", functionName, () => hybridWebView.InvokeJavaScriptAsync(functionName, parameters, parameterTypes));
         }
 
         // Overloaded operator for actions that do not return any result

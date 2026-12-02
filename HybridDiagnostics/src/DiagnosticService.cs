@@ -1,5 +1,5 @@
 ﻿using System.Diagnostics;
-
+using Microsoft.Extensions.Logging;
 namespace HybridDiagnostics.src
 {
     // All the code in this file is included in all platforms.
@@ -19,7 +19,6 @@ namespace HybridDiagnostics.src
             {
                 events.RemoveAt(0);
             }
-
         }
 
 
