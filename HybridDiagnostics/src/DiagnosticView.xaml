@@ -1,8 +1,12 @@
 <ContentView x:Class="HybridDiagnostics.src.DiagnosticView"
              xmlns:diagnostics="clr-namespace:HybridDiagnostics.src"
              x:Name="diagnosticRoot">
-    <Grid>
-        <CollectionView x:Name="eventList" SelectionMode="None">
+    <Grid RowDefinitions="Auto,*">
+        <Button Text="Clear" Clicked="OnClearClicked" />
+
+        <CollectionView x:Name="eventList" SelectionMode="None" Grid.Row="1">
+            
+            
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="diagnostics:DiagnosticEvent">
                     

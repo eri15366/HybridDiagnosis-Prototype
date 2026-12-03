@@ -56,6 +56,10 @@ public partial class DiagnosticView : ContentView
 		await Dispatcher.DispatchAsync(RefreshEvents);
 	}
 
+    private void OnClearClicked(object? sender, EventArgs e) {
+        diagnosticService?.Clear();
+    }
+
 	
 	private void RefreshEvents()
 	{
