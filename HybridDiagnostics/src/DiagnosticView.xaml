@@ -36,14 +36,34 @@
                         <Label Grid.Row="5" Text="Duration" />
                         <Label Grid.Row="5" Grid.Column="1" Text="{Binding ElapsedTime}" />
 
-                        <Label Grid.Row="6" Text="Message" />
-                        <Label Grid.Row="6" Grid.Column="1" Text="{Binding Message}" />
+                        <VerticalStackLayout Grid.Row="6" Grid.ColumnSpan="2">
+                            <HorizontalStackLayout Spacing="6">
+                                <CheckBox x:Name="showMessage" />
+                                <Label Text="Show message" VerticalOptions="Center" />
+                                
+                            </HorizontalStackLayout>
+
+                            <Label
+                                Text="{Binding Message}"
+                                IsVisible="{Binding IsChecked, Source={x:Reference showMessage}, x:DataType=CheckBox}"
+                                LineBreakMode="WordWrap" />
+
+                        </VerticalStackLayout>
+                        <!--<Label Grid.Row="6" Text="Message" />-->
+                        <!--<Label Grid.Row="6" Grid.Column="1" Text="{Binding Message}" />-->
 
                         <Label Grid.Row="7" Text="Call ID" />
                         <Label Grid.Row="7" Grid.Column="1" Text="{Binding CallId}" />
 
                         <Label Grid.Row="8" Text="Severity" />
                         <Label Grid.Row="8" Grid.Column="1" Text="{Binding DiagnosticSeverity}" />
+
+                        <BoxView Grid.Row="9"
+                                 Grid.ColumnSpan="2"
+                                 HeightRequest="1"
+                                 Margin="0,40,0,0"
+                                 Color="{AppThemeBinding Light=Black,Dark=White}"
+                                 />
 
                     </Grid>
 

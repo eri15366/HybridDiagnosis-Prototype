@@ -81,7 +81,7 @@ public partial class MainPage : ContentPage
     {
         try
         {
-            await diagnosticBridge.InvokeJavaScriptTrackedAsync("throwTestJSError", [], [], hybridWebView);
+            await diagnosticBridge.InvokeJavaScriptTrackedAsync("throwTestJSErrorAsync", [], [], hybridWebView);
 
         } catch (Exception ex)
         {

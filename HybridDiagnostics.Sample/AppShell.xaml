@@ -4,6 +4,7 @@
     xmlns:diagnostics="clr-namespace:HybridDiagnostics.src;assembly=HybridDiagnostics"
     Title="HybridDiagnostics.Sample"
     FlyoutBehavior="Flyout"
+    FlyoutWidth="480"
     >
 
     <Shell.FlyoutContent>

@@ -31,6 +31,7 @@ namespace HybridDiagnostics.Sample
 #if DEBUG
             builder.Logging.AddDebug();
             builder.Logging.AddFilter("HybridDiagnostics", LogLevel.Debug);
+            builder.Services.AddHybridWebViewDeveloperTools();
 #endif
 
             return builder.Build();
