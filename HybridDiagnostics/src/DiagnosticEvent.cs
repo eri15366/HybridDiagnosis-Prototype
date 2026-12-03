@@ -10,6 +10,7 @@ namespace HybridDiagnostics.src
 
     public class DiagnosticEvent
     {
+        public int LogNumber { get; set; }
         public DateTimeOffset Timestamp { get; init; }
 
         public string Source { get; init; } = string.Empty;

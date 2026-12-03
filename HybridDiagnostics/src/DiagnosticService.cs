@@ -5,7 +5,7 @@ namespace HybridDiagnostics.src
     // All the code in this file is included in all platforms.
     public class DiagnosticService
     {
-
+        private int logNumber = 0;
         private readonly ILogger<DiagnosticService> logger;
 
         private readonly List<DiagnosticEvent> events = new(); // Readonly field - cannot be replaced - Actual storage
@@ -14,8 +14,6 @@ namespace HybridDiagnostics.src
 
         // Notification declaration for DiagnosticEvents changing
         public event EventHandler? EventsChanged;
-
-        public int logNumber = 0;
 
 
         public DiagnosticService(ILogger<DiagnosticService> logger)
@@ -26,6 +24,7 @@ namespace HybridDiagnostics.src
 
         public void Record(DiagnosticEvent entry)
         {
+            entry.LogNumber = ++logNumber;
             events.Add(entry);
 
             if (events.Count > 500)
@@ -49,8 +48,6 @@ namespace HybridDiagnostics.src
                 entry.CallId,
                 entry.ElapsedTime,
                 entry.Message);
-
-            logNumber += 1;
 
             // Call notification
             EventsChanged?.Invoke(this, EventArgs.Empty);
