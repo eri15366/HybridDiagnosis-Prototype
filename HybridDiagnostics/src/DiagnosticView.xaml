@@ -14,7 +14,7 @@
                     <Grid
                         Padding="10"
                         ColumnDefinitions="Auto,*"
-                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto, Auto"
+                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                         ColumnSpacing="10"
                         RowSpacing="4">
 
@@ -38,6 +38,13 @@
 
                         <Label Grid.Row="6" Text="Message" />
                         <Label Grid.Row="6" Grid.Column="1" Text="{Binding Message}" />
+
+                        <Label Grid.Row="7" Text="Call ID" />
+                        <Label Grid.Row="7" Grid.Column="1" Text="{Binding CallId}" />
+
+                        <Label Grid.Row="8" Text="Severity" />
+                        <Label Grid.Row="8" Grid.Column="1" Text="{Binding DiagnosticSeverity}" />
+
                     </Grid>
 
                 </DataTemplate>
