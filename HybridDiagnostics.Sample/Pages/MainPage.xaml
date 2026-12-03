@@ -41,8 +41,12 @@
 
             <Button
                 Text="Test throwing Javascript error" 
-                Command="{Binding InvokeJsErrorTestCommand}"/>
-            
+                Command="{Binding TestJsErrorCallCommand}"/>
+
+            <Button
+                Text="Test slow-call .NET to js"
+                Command="{Binding TestSlowCallCommand}" />
+
         </HorizontalStackLayout>
         
         <HybridWebView

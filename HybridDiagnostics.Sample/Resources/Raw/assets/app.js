@@ -2,7 +2,7 @@
     const status = document.getElementById("sendStatus");
 
     try {
-        await invokeDotNetTracked("ThrowDiagnosticErrorAsync", []);
+        await invokeDotNetTracked("ThrowTestNETErrorAsync", []);
         status.textContent = "Unexpected: test returned without an error.";
 
     } catch (error) {
@@ -11,7 +11,12 @@
     
 }
 
-async function throwDiagnosticError() {
+async function TestJSLongFunction() {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+}
+
+
+async function throwTestJSErrorAsync() {
     await new Promise(resolve => setTimeout(resolve, 100));
 
     throw new Error("Deliberate JavaScript failure");

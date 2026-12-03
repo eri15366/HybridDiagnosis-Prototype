@@ -31,6 +31,7 @@ public partial class MainPage : ContentPage
         webView.SetInvokeJavaScriptTarget<IWebMessageReceiver>(receiver, WebJsonContext.Default);
     }
 
+    
     public Task ReceiveMessageAsync(string message)
     {
         return Dispatcher.DispatchAsync(() => webMessageLabel.Text = message);
@@ -39,7 +40,7 @@ public partial class MainPage : ContentPage
     [RelayCommand]
     private async Task PerformActionAsync()
     {
-        await diagnosticBridge.InvokeDiagJavaScriptAsync("showNativeMessage", [SurveyName], [WebJsonContext.Default.String], hybridWebView);
+        await diagnosticBridge.InvokeJavaScriptTrackedAsync("showNativeMessage", [SurveyName], [WebJsonContext.Default.String], hybridWebView);
     }
 
     // Commands for navigating in the web - Called on by native .NET code
@@ -57,7 +58,7 @@ public partial class MainPage : ContentPage
 
     private async Task PerformWebNavigationAsync(string action)
     {
-        await diagnosticBridge.InvokeDiagJavaScriptAsync(
+        await diagnosticBridge.InvokeJavaScriptTrackedAsync(
             "performHeaderAction",
             [action],
             [WebJsonContext.Default.String],
@@ -72,20 +73,33 @@ public partial class MainPage : ContentPage
             throw new InvalidOperationException("The WebView could not receive native focus.");
         }
 
-        await diagnosticBridge.InvokeDiagJavaScriptAsync("focusSurveyNote", [], [], hybridWebView);
+        await diagnosticBridge.InvokeJavaScriptTrackedAsync("focusSurveyNote", [], [], hybridWebView);
     }
 
     [RelayCommand]
-    private async Task InvokeJsErrorTestAsync()
+    private async Task TestJsErrorCallAsync()
     {
         try
         {
-            await diagnosticBridge.InvokeDiagJavaScriptAsync("throwDiagnosticError", [], [], hybridWebView);
+            await diagnosticBridge.InvokeJavaScriptTrackedAsync("throwTestJSError", [], [], hybridWebView);
 
         } catch (Exception ex)
         {
             await DisplayAlertAsync("Expected test failure", ex.Message, "OK");
         }
 
+    }
+
+    [RelayCommand]
+    private async Task TestSlowCallAsync()
+    {
+        try
+        {
+            await diagnosticBridge.InvokeJavaScriptTrackedAsync("TestJSLongFunction", [], [], hybridWebView);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Slow-call test failed", ex.Message, "OK");
+        }
     }
 }

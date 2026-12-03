@@ -7,6 +7,9 @@ namespace HybridDiagnostics.src
 {
     public class DiagnosticBridge
     {
+        // Modify to change how long a call can go for max - Will warn upon timeout
+        private const int SlowCallThresholdSeconds = 3;
+
         private readonly DiagnosticService diagnosticService;
 
         public DiagnosticBridge(DiagnosticService diagnosticService)
@@ -14,15 +17,15 @@ namespace HybridDiagnostics.src
             this.diagnosticService = diagnosticService;
         }
 
-        public Task InvokeDiagJavaScriptAsync(string functionName, object?[] parameters, JsonTypeInfo[] parameterTypes, HybridWebView hybridWebView)
+        public Task InvokeJavaScriptTrackedAsync(string functionName, object?[] parameters, JsonTypeInfo[] parameterTypes, HybridWebView hybridWebView)
         {
             return TrackAsync(functionName, () => hybridWebView.InvokeJavaScriptAsync(functionName, parameters, parameterTypes));
         }
 
-        public async Task<T> AwaitWithTimeLimitAsync<T>(Task<T> pendingCall, string operation, Guid callId, System.Diagnostics.Stopwatch timer)
+        public async Task<T> AwaitWithSlowCallWarningAsync<T>(Task<T> pendingCall, string operation, Guid callId, System.Diagnostics.Stopwatch timer)
         {
             var warningCancellation = new CancellationTokenSource();
-            var warningDelay = Task.Delay(TimeSpan.FromSeconds(5), warningCancellation.Token);
+            var warningDelay = Task.Delay(TimeSpan.FromSeconds(SlowCallThresholdSeconds), warningCancellation.Token);
 
             await Task.WhenAny(pendingCall, warningDelay);
             warningCancellation.Cancel();
@@ -37,7 +40,7 @@ namespace HybridDiagnostics.src
                     CallId = callId,
                     DiagnosticPhase = Phase.Slow,
                     DiagnosticSeverity = Severity.Warning,
-                    Message = "Call is still pending after 5 seconds.",
+                    Message = $"Call is still pending after {SlowCallThresholdSeconds} seconds.",
                     ElapsedTime = timer.Elapsed
                 });
             }
@@ -74,7 +77,7 @@ namespace HybridDiagnostics.src
             });
             try
             {
-                var result = await AwaitWithTimeLimitAsync(action(), operation, callId, timer);
+                var result = await AwaitWithSlowCallWarningAsync(action(), operation, callId, timer);
 
                 timer.Stop();
 

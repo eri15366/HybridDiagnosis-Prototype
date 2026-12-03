@@ -3,7 +3,7 @@ namespace HybridDiagnostics.Sample.Web;
 
 public interface IWebMessageReceiver
 {
-    Task ThrowDiagnosticErrorAsync();
+    Task ThrowTestNETErrorAsync();
 
     Task ReceiveMessageAsync(string message);
 

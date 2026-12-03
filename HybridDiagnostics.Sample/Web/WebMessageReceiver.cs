@@ -28,7 +28,7 @@ namespace HybridDiagnostics.Sample.Web
             return dispatcher.DispatchAsync(() => diagnosticService.Record(entry));
         }
 
-        public async Task ThrowDiagnosticErrorAsync()
+        public async Task ThrowTestNETErrorAsync()
         {
             await Task.Delay(100);
 
