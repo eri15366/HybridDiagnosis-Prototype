@@ -38,6 +38,11 @@
             <Button
                 Text="Go back to Web Home"
                 Command="{Binding WebBackCommand}" />
+
+            <Button
+                Text="Test throwing Javascript error" 
+                Command="{Binding InvokeJsErrorTestCommand}"/>
+            
         </HorizontalStackLayout>
         
         <HybridWebView

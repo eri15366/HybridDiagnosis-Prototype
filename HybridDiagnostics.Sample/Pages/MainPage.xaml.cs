@@ -39,11 +39,6 @@ public partial class MainPage : ContentPage
     [RelayCommand]
     private async Task PerformActionAsync()
     {
-        //await hybridWebView.InvokeJavaScriptAsync(
-        //    "showNativeMessage",
-        //    [SurveyName],
-        //    [WebJsonContext.Default.String]);
-
         await diagnosticBridge.InvokeDiagJavaScriptAsync("showNativeMessage", [SurveyName], [WebJsonContext.Default.String], hybridWebView);
     }
 
@@ -62,11 +57,6 @@ public partial class MainPage : ContentPage
 
     private async Task PerformWebNavigationAsync(string action)
     {
-        //await hybridWebView.InvokeJavaScriptAsync(
-        //    "performHeaderAction",
-        //    [action],
-        //    [WebJsonContext.Default.String]);
-
         await diagnosticBridge.InvokeDiagJavaScriptAsync(
             "performHeaderAction",
             [action],
@@ -83,5 +73,19 @@ public partial class MainPage : ContentPage
         }
 
         await diagnosticBridge.InvokeDiagJavaScriptAsync("focusSurveyNote", [], [], hybridWebView);
+    }
+
+    [RelayCommand]
+    private async Task InvokeJsErrorTestAsync()
+    {
+        try
+        {
+            await diagnosticBridge.InvokeDiagJavaScriptAsync("throwDiagnosticError", [], [], hybridWebView);
+
+        } catch (Exception ex)
+        {
+            await DisplayAlertAsync("Expected test failure", ex.Message, "OK");
+        }
+
     }
 }

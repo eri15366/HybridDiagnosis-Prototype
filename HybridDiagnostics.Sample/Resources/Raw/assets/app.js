@@ -1,4 +1,9 @@
-﻿// import { invokeDotNetTracked } from "./diagnostics.js";
+﻿async function throwDiagnosticError() {
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    throw new Error("Deliberate JS failure");
+}
+
 
 function focusSurveyNote() {
     const input = document.getElementById("surveyNote");
