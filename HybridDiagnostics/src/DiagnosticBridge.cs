@@ -19,6 +19,32 @@ namespace HybridDiagnostics.src
             return TrackAsync(functionName, () => hybridWebView.InvokeJavaScriptAsync(functionName, parameters, parameterTypes));
         }
 
+        public async Task<T> AwaitWithTimeLimitAsync<T>(Task<T> pendingCall, string operation, Guid callId, System.Diagnostics.Stopwatch timer)
+        {
+            var warningCancellation = new CancellationTokenSource();
+            var warningDelay = Task.Delay(TimeSpan.FromSeconds(5), warningCancellation.Token);
+
+            await Task.WhenAny(pendingCall, warningDelay);
+            warningCancellation.Cancel();
+
+            if (!pendingCall.IsCompleted)
+            {
+                diagnosticService.Record(new DiagnosticEvent
+                {
+                    Timestamp = DateTimeOffset.UtcNow,
+                    Source = ".NET -> js",
+                    Operation = operation,
+                    CallId = callId,
+                    DiagnosticPhase = Phase.Slow,
+                    DiagnosticSeverity = Severity.Warning,
+                    Message = "Call is still pending after 5 seconds.",
+                    ElapsedTime = timer.Elapsed
+                });
+            }
+
+            return await pendingCall;
+        }
+
         // Overloaded operator for actions that do not return any result
         public Task TrackAsync(string operation, Func<Task> action)
         {
@@ -48,7 +74,7 @@ namespace HybridDiagnostics.src
             });
             try
             {
-                var result = await action();
+                var result = await AwaitWithTimeLimitAsync(action(), operation, callId, timer);
 
                 timer.Stop();
 
@@ -84,7 +110,7 @@ namespace HybridDiagnostics.src
 
                 throw;
             }
-            
+
         }
 
     }

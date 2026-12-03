@@ -4,7 +4,7 @@ using System.Text;
 
 namespace HybridDiagnostics.src
 {
-    public enum Phase {  Started, Completed, Failed }
+    public enum Phase { Started, Completed, Failed, Slow }
 
     public enum Severity { Debug, Warning, Error }
 
