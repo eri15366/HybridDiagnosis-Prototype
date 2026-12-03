@@ -1,4 +1,4 @@
-﻿
+﻿// enums for phase and severity
 const phase = { started: 0, completed: 1, failed: 2 };
 const severity = { debug: 0, error: 2 };
 
@@ -11,6 +11,7 @@ function toTimeSpan(milliseconds) {
 
 }
 
+// When reporting - send the report to dot net receiver
 async function report(entry) {
     try {
         await window.HybridWebView.InvokeDotNet("RecordDiagnosticAsync", [entry]);
@@ -19,6 +20,7 @@ async function report(entry) {
     }
 }
 
+// Create event, report and then perform the method invoke in dotnet
 async function invokeDotNetTracked(methodName, parameters = []) {
     const callId = crypto.randomUUID();
 

@@ -1,3 +1,5 @@
+using HybridDiagnostics.src;
+
 namespace HybridDiagnostics.Sample
 {
     public partial class AppShell : Shell
@@ -5,6 +7,7 @@ namespace HybridDiagnostics.Sample
         public AppShell()
         {
             InitializeComponent();
+            diagnosticView.SetService(AppServices.GetRequiredService<DiagnosticService>());
             Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
             Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
             Routing.RegisterRoute(nameof(SurveyListPage), typeof(SurveyListPage));

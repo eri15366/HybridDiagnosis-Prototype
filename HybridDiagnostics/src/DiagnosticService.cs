@@ -12,6 +12,12 @@ namespace HybridDiagnostics.src
 
         public IReadOnlyList<DiagnosticEvent> Events => events.AsReadOnly(); // Exposed property accessed by default getter
 
+        // Notification declaration for DiagnosticEvents changing
+        public event EventHandler? EventsChanged;
+
+        public int logNumber = 0;
+
+
         public DiagnosticService(ILogger<DiagnosticService> logger)
         {
             this.logger = logger;
@@ -43,9 +49,14 @@ namespace HybridDiagnostics.src
                 entry.CallId,
                 entry.ElapsedTime,
                 entry.Message);
+
+            logNumber += 1;
+
+            // Call notification
+            EventsChanged?.Invoke(this, EventArgs.Empty);
         }
 
-
+        
 
         //public DiagnosticEvent GetEvent()
         //{
@@ -60,6 +71,7 @@ namespace HybridDiagnostics.src
         public void Clear()
         {
             events.Clear();
+            EventsChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }

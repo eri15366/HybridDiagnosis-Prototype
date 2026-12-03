@@ -47,6 +47,7 @@
                     Clicked="OpenExperimentView"
                     WidthRequest="200"
                     HorizontalOptions="Center" />
+
             </HorizontalStackLayout>
             
 

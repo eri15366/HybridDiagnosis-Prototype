@@ -1,0 +1,41 @@
+<ContentView x:Class="HybridDiagnostics.src.DiagnosticView"
+             xmlns:diagnostics="clr-namespace:HybridDiagnostics.src">
+    <Grid>
+        <CollectionView x:Name="eventList" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="diagnostics:DiagnosticEvent">
+
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="Auto,*"
+                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                        ColumnSpacing="10"
+                        RowSpacing="4">
+
+                        <Label Grid.Row="0" Text="Timestamp" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Timestamp, StringFormat='{0:HH:mm:ss.fff}'}" />
+
+                        <Label Grid.Row="1" Text="Source" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Source}" />
+
+                        <Label Grid.Row="2" Text="Operation" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Operation}" />
+
+                        <Label Grid.Row="3" Text="Phase" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding DiagnosticPhase}" />
+
+                        <Label Grid.Row="4" Text="Duration" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding ElapsedTime}" />
+
+                        <Label Grid.Row="5" Text="Message" />
+                        <Label Grid.Row="5" Grid.Column="1" Text="{Binding Message}" />
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+        </CollectionView>
+            
+
+    </Grid>
+</ContentView>

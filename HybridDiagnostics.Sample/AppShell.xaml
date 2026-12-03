@@ -1,8 +1,15 @@
 <Shell
     x:Class="HybridDiagnostics.Sample.AppShell"
     xmlns:local="clr-namespace:HybridDiagnostics.Sample"
-    Title="HybridDiagnostics.Sample">
+    xmlns:diagnostics="clr-namespace:HybridDiagnostics.src;assembly=HybridDiagnostics"
+    Title="HybridDiagnostics.Sample"
+    FlyoutBehavior="Flyout"
+    >
 
+    <Shell.FlyoutContent>
+        <diagnostics:DiagnosticView x:Name="diagnosticView" />
+
+    </Shell.FlyoutContent>
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:LoginPage}"
