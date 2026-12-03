@@ -27,5 +27,12 @@ namespace HybridDiagnostics.Sample.Web
         {
             return dispatcher.DispatchAsync(() => diagnosticService.Record(entry));
         }
+
+        public async Task ThrowDiagnosticErrorAsync()
+        {
+            await Task.Delay(100);
+
+            throw new InvalidOperationException("Deliberate .NET failure");
+        }
     }
 }

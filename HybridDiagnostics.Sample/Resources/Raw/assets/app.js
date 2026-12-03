@@ -1,9 +1,21 @@
-﻿async function throwDiagnosticError() {
-    await new Promise(resolve => setTimeout(resolve, 100));
+﻿async function invokeNETErrorTest() {
+    const status = document.getElementById("sendStatus");
 
-    throw new Error("Deliberate JS failure");
+    try {
+        await invokeDotNetTracked("ThrowDiagnosticErrorAsync", []);
+        status.textContent = "Unexpected: test returned without an error.";
+
+    } catch (error) {
+        status.textContent = `Expected .NET failure: ${String(error)}`;
+    }
+    
 }
 
+async function throwDiagnosticError() {
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    throw new Error("Deliberate JavaScript failure");
+}
 
 function focusSurveyNote() {
     const input = document.getElementById("surveyNote");
