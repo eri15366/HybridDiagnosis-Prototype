@@ -25,14 +25,15 @@
                     
                     <Grid
                         Padding="10"
-                        ColumnDefinitions="Auto,*"
+                        ColumnDefinitions="Auto,*, Auto"
                         RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                         ColumnSpacing="10"
                         RowSpacing="4">
 
                         <Label Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding LogNumber, StringFormat='Log #{0}'}" />
-
-
+                        <Button Grid.Row="0" Grid.Column="2" Text="Back to all call" Command="{Binding ReturnToCallsCommand, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}" 
+                                IsVisible="{Binding IsShowingSingleCall, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"/>
+                        
                         <Label Grid.Row="1" Text="Timestamp" />
                         <Label Grid.Row="1" Grid.Column="1" Text="{Binding Timestamp, StringFormat='{0:HH:mm:ss.fff}'}" />
 
@@ -64,12 +65,19 @@
 
                         <Label Grid.Row="7" Text="Call ID" />
                         <Label Grid.Row="7" Grid.Column="1" Text="{Binding CallId}" />
+                        <Button Text="Show relevant call logs"
+                                Command="{Binding ShowCallCommand, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"
+                                CommandParameter="{Binding CallId}"
+                                Grid.Row="7"
+                                Grid.Column="2"
+                                IsVisible="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"/>
+
 
                         <Label Grid.Row="8" Text="Severity" />
                         <Label Grid.Row="8" Grid.Column="1" Text="{Binding DiagnosticSeverity}" />
 
                         <BoxView Grid.Row="9"
-                                 Grid.ColumnSpan="2"
+                                 Grid.ColumnSpan="3"
                                  HeightRequest="1"
                                  Margin="0,40,0,0"
                                  Color="{AppThemeBinding Light=Black,Dark=White}"

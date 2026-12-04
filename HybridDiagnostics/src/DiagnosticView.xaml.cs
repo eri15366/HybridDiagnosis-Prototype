@@ -1,9 +1,14 @@
+using CommunityToolkit.Mvvm.Input;
+
 namespace HybridDiagnostics.src;
 
 public partial class DiagnosticView : ContentView
 {
-
+    public bool IsShowingSingleCall => selectedCallId.HasValue;
+    public bool IsShowingAllCalls => !IsShowingSingleCall;
     private DiagnosticService? diagnosticService;
+
+    private Guid? selectedCallId;
 
     public DiagnosticView()
 	{
@@ -80,10 +85,31 @@ public partial class DiagnosticView : ContentView
         diagnosticService?.Clear();
     }
 
-	
-	private void RefreshEvents()
+    [RelayCommand]
+    private void ShowCall(Guid callId) => SetSelectedCall(callId);
+
+    [RelayCommand]
+    private void ReturnToCalls() => SetSelectedCall(null);
+
+    private void SetSelectedCall(Guid? callId)
+    {
+        selectedCallId = callId;
+
+        // Notify maui elements the booleans may have changed - toggle visibility
+        OnPropertyChanged(nameof(IsShowingSingleCall));
+        OnPropertyChanged(nameof(IsShowingAllCalls));
+        RefreshEvents();
+    }
+
+    private void RefreshEvents()
 	{
-       
+        if (selectedCallId is Guid callId)
+        {
+            eventList.ItemsSource = diagnosticService?.Events.Where(entry => entry.CallId == callId).ToArray();
+
+            return;
+        }
+
         var selectedSeverity = severityPicker.SelectedItem;
         var selectedPhase = phasePicker.SelectedItem;
 
