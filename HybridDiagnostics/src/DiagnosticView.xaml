@@ -1,12 +1,24 @@
 <ContentView x:Class="HybridDiagnostics.src.DiagnosticView"
              xmlns:diagnostics="clr-namespace:HybridDiagnostics.src"
              x:Name="diagnosticRoot">
-    <Grid RowDefinitions="Auto,*">
+    
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
         <Button Text="Clear" Clicked="OnClearClicked" />
 
-        <CollectionView x:Name="eventList" SelectionMode="None" Grid.Row="1">
-            
-            
+        <Picker x:Name ="severityPicker"
+                Grid.Row="1"
+                Title="Severity"
+                SelectedIndexChanged="OnFilterChanged">
+        </Picker>
+
+        <Picker x:Name ="phasePicker"
+            Grid.Row="2"
+            Title="Phase"
+            SelectedIndexChanged="OnFilterChanged">
+        </Picker>
+
+        <CollectionView x:Name="eventList" SelectionMode="None" Grid.Row="3">
+                        
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="diagnostics:DiagnosticEvent">
                     
@@ -40,7 +52,7 @@
                             <HorizontalStackLayout Spacing="6">
                                 <CheckBox x:Name="showMessage" />
                                 <Label Text="Show message" VerticalOptions="Center" />
-                                
+
                             </HorizontalStackLayout>
 
                             <Label
@@ -49,8 +61,6 @@
                                 LineBreakMode="WordWrap" />
 
                         </VerticalStackLayout>
-                        <!--<Label Grid.Row="6" Text="Message" />-->
-                        <!--<Label Grid.Row="6" Grid.Column="1" Text="{Binding Message}" />-->
 
                         <Label Grid.Row="7" Text="Call ID" />
                         <Label Grid.Row="7" Grid.Column="1" Text="{Binding CallId}" />
