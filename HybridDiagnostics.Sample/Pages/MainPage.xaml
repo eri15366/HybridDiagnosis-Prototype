@@ -24,7 +24,7 @@
             FontSize="{StaticResource defaultEntryFontSize}" />
 
         <Button
-            Text="Do something"
+            Text="Send Survey name to Web"
             Command="{Binding PerformActionCommand}"/>
         
         <Label x:Name="webMessageLabel"
