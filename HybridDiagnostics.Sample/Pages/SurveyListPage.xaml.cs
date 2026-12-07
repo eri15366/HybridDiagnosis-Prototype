@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Input;
 using HybridDiagnostics.Sample.Data;
 using HybridDiagnostics.Sample.Models;
 using System.Collections.ObjectModel;
@@ -12,11 +13,11 @@ public partial class SurveyListPage : ContentPage
 
     private readonly SurveyDatabase database;
 
-    public SurveyListPage(SurveyDatabase database)
+    public SurveyListPage()
     {
         InitializeComponent();
 
-        this.database = database;
+        this.database = AppServices.GetRequiredService<SurveyDatabase>(); ;
 
         BindingContext = this;
     }
@@ -40,5 +41,12 @@ public partial class SurveyListPage : ContentPage
         {
             Surveys.Add(survey);
         }
+    }
+
+    [RelayCommand]
+    private async Task OpenSurveyAsync(int surveyId)
+    {
+        var questions = await database.GetSurveyQuestionsAsync(surveyId);
+        
     }
 }

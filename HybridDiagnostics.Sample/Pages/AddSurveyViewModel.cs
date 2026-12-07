@@ -32,9 +32,9 @@ public partial class AddSurveyViewModel : ObservableObject
 			QuestionType.Rating
 		];
 
-	public AddSurveyViewModel(SurveyDatabase database)
+	public AddSurveyViewModel()
 	{
-        this.database = database;
+        this.database = AppServices.GetRequiredService<SurveyDatabase>(); ;
 	}
 
 
@@ -45,7 +45,6 @@ public partial class AddSurveyViewModel : ObservableObject
 
         Questions.Add(new Question
         {
-            Id = Questions.Count + 1,
             Name = QuestionName,
             Type = SelectedQuestionType
         });

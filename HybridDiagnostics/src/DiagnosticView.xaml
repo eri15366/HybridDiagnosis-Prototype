@@ -8,13 +8,15 @@
         <Picker x:Name ="severityPicker"
                 Grid.Row="1"
                 Title="Severity"
-                SelectedIndexChanged="OnFilterChanged">
+                SelectedIndexChanged="OnFilterChanged"
+                IsEnabled="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}">
         </Picker>
 
         <Picker x:Name ="phasePicker"
             Grid.Row="2"
             Title="Phase"
-            SelectedIndexChanged="OnFilterChanged">
+            SelectedIndexChanged="OnFilterChanged"
+            IsEnabled="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}">
         </Picker>
 
         <CollectionView x:Name="eventList" SelectionMode="None" Grid.Row="3">

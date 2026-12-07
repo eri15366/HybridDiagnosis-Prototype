@@ -20,8 +20,8 @@ namespace HybridDiagnostics.Sample
 
             builder.Services.AddSingleton<SurveyDatabase>();
             builder.Services.AddSingleton<AddSurveyViewModel>();
-            builder.Services.AddTransient<SurveyListPage>();
-            builder.Services.AddTransient<AddSurveyPage>();
+            //builder.Services.AddTransient<SurveyListPage>();
+            //builder.Services.AddTransient<AddSurveyPage>();
 
             builder.Services.AddSingleton<DiagnosticService>();
             builder.Services.AddTransient<DiagnosticBridge>();

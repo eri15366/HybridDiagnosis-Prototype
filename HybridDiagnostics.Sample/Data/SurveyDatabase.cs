@@ -44,5 +44,10 @@ public class SurveyDatabase
         return await database!.Table<Survey>().ToListAsync();
     }
 
+    public async Task<List<Question>> GetSurveyQuestionsAsync(int surveyId)
+    {
+        await Init();
 
+        return await database!.Table<Question>().Where(question => question.SurveyId == surveyId).OrderBy(question => question.Id).ToListAsync();
+    }
 }
