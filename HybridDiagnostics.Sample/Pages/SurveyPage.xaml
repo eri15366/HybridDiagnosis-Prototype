@@ -1,0 +1,19 @@
+<ContentPage x:Class="HybridDiagnostics.Sample.Pages.SurveyPage"
+             Title="SurveyPage">
+    <!--<VerticalStackLayout>
+        <Label 
+            Text="Welcome to .NET MAUI!"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+    </VerticalStackLayout>-->
+
+    <HybridWebView
+        x:Name="hybridWebView"
+        FlowDirection="LeftToRight"
+        HybridRoot="assets"
+        DefaultFile="survey/index.html"
+        HeightRequest="300"
+        >
+
+    </HybridWebView>
+</ContentPage>

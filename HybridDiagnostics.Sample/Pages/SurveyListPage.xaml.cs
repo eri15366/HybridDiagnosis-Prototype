@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.Input;
 using HybridDiagnostics.Sample.Data;
 using HybridDiagnostics.Sample.Models;
+using HybridDiagnostics.Sample.Pages;
 using System.Collections.ObjectModel;
 
 namespace HybridDiagnostics.Sample;
@@ -22,7 +23,7 @@ public partial class SurveyListPage : ContentPage
         BindingContext = this;
     }
 
-    public async void AddSurveyOnClick(object sender, EventArgs e)
+    public async void AddSurveyOnClick(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(AddSurveyPage));
 
@@ -47,6 +48,7 @@ public partial class SurveyListPage : ContentPage
     private async Task OpenSurveyAsync(int surveyId)
     {
         var questions = await database.GetSurveyQuestionsAsync(surveyId);
-        
+
+        await Shell.Current.GoToAsync(nameof(SurveyPage));
     }
 }

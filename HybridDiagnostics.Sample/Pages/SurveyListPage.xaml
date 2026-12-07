@@ -52,6 +52,7 @@
                             <Button
                                     Text="Open Survey"
                                     Command="{Binding OpenSurveyCommand, Source={x:Reference surveyListPage}}"
+                                    CommandParameter="{Binding Id}"
                                     Grid.Column="1"
                                     Grid.RowSpan="2"
                                     WidthRequest="300"
