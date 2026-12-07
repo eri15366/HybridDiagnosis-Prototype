@@ -28,6 +28,11 @@ public partial class MainPage : ContentPage
         // The invocation generator needs an explicit type for the XAML-generated control.
         HybridWebView webView = hybridWebView;
 
+        // Handler changed means WebView has been found?
+        #if WINDOWS && DEBUG
+        webView.HandlerChanged += OpenDevToolsOnFirstNavigation;
+        #endif
+
         webView.SetInvokeJavaScriptTarget<IWebMessageReceiver>(receiver, WebJsonContext.Default);
     }
 
@@ -102,4 +107,23 @@ public partial class MainPage : ContentPage
             await DisplayAlertAsync("Slow-call test failed", ex.Message, "OK");
         }
     }
+
+    // Check if WebView 2 and then OpenDevTools when Navigation begins (web view begins loading page)
+    #if WINDOWS && DEBUG
+    private void OpenDevToolsOnFirstNavigation(object? sender, EventArgs e)
+    {
+        if (sender is HybridWebView webView && webView.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.WebView2 platformView)
+        {
+            platformView.NavigationStarting += OpenOnce;
+        }
+
+        static void OpenOnce(
+            Microsoft.UI.Xaml.Controls.WebView2 view,
+            Microsoft.Web.WebView2.Core.CoreWebView2NavigationStartingEventArgs args)
+        {
+            view.NavigationStarting -= OpenOnce;
+            view.CoreWebView2.OpenDevToolsWindow();
+        }
+    }
+    #endif
 }
