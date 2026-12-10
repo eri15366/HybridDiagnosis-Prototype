@@ -47,8 +47,11 @@ public partial class SurveyListPage : ContentPage
     [RelayCommand]
     private async Task OpenSurveyAsync(int surveyId)
     {
-        var questions = await database.GetSurveyQuestionsAsync(surveyId);
+        //var questions = await database.GetSurveyQuestionsAsync(surveyId);
 
-        await Shell.Current.GoToAsync(nameof(SurveyPage));
+        await Shell.Current.GoToAsync(nameof(SurveyPage), new ShellNavigationQueryParameters
+        {
+            ["SurveyId"] = surveyId
+        });
     }
 }

@@ -1,4 +1,5 @@
-﻿<ContentPage x:Class="HybridDiagnostics.Sample.MainPage">
+﻿<ContentPage x:Class="HybridDiagnostics.Sample.MainPage"
+             x:Name="mainPage">
     <!--x:Name="mainPage">-->
 
     <ContentPage.Resources>

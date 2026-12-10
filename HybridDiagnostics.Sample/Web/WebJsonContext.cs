@@ -1,4 +1,5 @@
-﻿using HybridDiagnostics.src;
+﻿using HybridDiagnostics.Sample.Web;
+using HybridDiagnostics.src;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,6 +11,7 @@ namespace HybridDiagnostics.Sample
     // Partial allows compiler generated code to supply rest of code
     [JsonSerializable(typeof(string))]
     [JsonSerializable(typeof(DiagnosticEvent))]
+    [JsonSerializable(typeof(SurveyFormDefinition))]
     internal partial class WebJsonContext : JsonSerializerContext
     {
     }

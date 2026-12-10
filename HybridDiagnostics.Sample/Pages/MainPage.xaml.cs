@@ -64,7 +64,7 @@ public partial class MainPage : ContentPage
     private async Task PerformWebNavigationAsync(string action)
     {
         await diagnosticBridge.InvokeJavaScriptTrackedAsync(
-            "performHeaderAction",
+            "navigateWebScreen",
             [action],
             [WebJsonContext.Default.String],
             hybridWebView);
