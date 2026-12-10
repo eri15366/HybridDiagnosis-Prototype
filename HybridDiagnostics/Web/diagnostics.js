@@ -12,7 +12,7 @@ function toTimeSpan(milliseconds) {
 }
 
 // When reporting - send the report to dot net receiver
-async function report(entry) {
+async function reportDiagnosticEvent(entry) {
     try {
         await window.HybridWebView.InvokeDotNet("RecordDiagnosticAsync", [entry]);
     } catch (error) {
@@ -21,14 +21,14 @@ async function report(entry) {
 }
 
 // Create event, report and then perform the method invoke in dotnet
-async function invokeDotNetTracked(methodName, parameters = []) {
+async function invokeDotNetTracked(dotNetMethodName, parameters = []) {
     const callId = crypto.randomUUID();
 
     function createEvent(eventPhase, level, message, elapsed = null) {
         return {
             Timestamp: new Date().toISOString(),
             Source: "js -> .NET",
-            Operation: methodName,
+            Operation: dotNetMethodName,
             CallId: callId,
             DiagnosticPhase: eventPhase,
             DiagnosticSeverity: level,
@@ -37,27 +37,27 @@ async function invokeDotNetTracked(methodName, parameters = []) {
         };
     }
 
-    await report(createEvent(phase.started, severity.debug, "Start from js"));
+    await reportDiagnosticEvent(createEvent(phase.started, severity.debug, "Start from js"));
 
     const start = performance.now();
 
     let result;
     
     try {
-        result = await window.HybridWebView.InvokeDotNet(methodName, parameters);
+        result = await window.HybridWebView.InvokeDotNet(dotNetMethodName, parameters);
 
     } catch (error) {
         const elapsed = performance.now() - start;
         const details = error instanceof Error ? (error.stack ?? error.message) : String(error);
 
-        await report(createEvent(phase.failed, severity.error, details, elapsed));
+        await reportDiagnosticEvent(createEvent(phase.failed, severity.error, details, elapsed));
 
         throw error;
     }
 
     const duration = performance.now() - start;
 
-    await report(createEvent(phase.completed, severity.debug, "Completed from js", duration));
+    await reportDiagnosticEvent(createEvent(phase.completed, severity.debug, "Completed from js", duration));
 
     return result;
 }

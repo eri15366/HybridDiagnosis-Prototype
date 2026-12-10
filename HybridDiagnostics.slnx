@@ -1,8 +1,8 @@
 <Solution>
   <Folder Name="/Samples/">
-    <Project Path="HybridDiagnostics.Sample/HybridDiagnostics.Sample.csproj" />
+    <Project Path="HybridDiagnostics.Sample/HybridDiagnostics.Sample.csproj">
+      <Deploy Solution="Release|*" />
+    </Project>
   </Folder>
-  <Folder Name="/web-core/" />
-  <Folder Name="/web-core/src/" />
   <Project Path="HybridDiagnostics/HybridDiagnostics.csproj" Id="13152df6-04ba-4ed0-af86-12febaea679b" />
 </Solution>
