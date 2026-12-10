@@ -43,9 +43,13 @@ public partial class MainPage : ContentPage
     }
 
     [RelayCommand]
-    private async Task PerformActionAsync()
+    private async Task SendSurveyNameToWebAsync()
     {
-        await diagnosticBridge.InvokeJavaScriptTrackedAsync("showNativeMessage", [SurveyName], [WebJsonContext.Default.String], hybridWebView);
+        await diagnosticBridge.InvokeJavaScriptTrackedAsync(
+            "showSurveyName",
+            [SurveyName],
+            [WebJsonContext.Default.String],
+            hybridWebView);
     }
 
     // Commands for navigating in the web - Called on by native .NET code

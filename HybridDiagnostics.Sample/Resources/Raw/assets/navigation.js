@@ -27,7 +27,7 @@ function changePage(currentPageId, nextPageId) {
 
 }
 
-function performHeaderAction(action) {
+function navigateWebScreen(action) {
     switch (action) {
         case "next":
             changePage("homeScreen", "inputScreen");
