@@ -92,9 +92,8 @@ public partial class MainPage : ContentPage
         {
             await diagnosticBridge.InvokeJavaScriptTrackedAsync("throwTestJSErrorAsync", [], [], hybridWebView);
 
-        } catch (Exception ex)
+        } catch (Exception)
         {
-            //await DisplayAlertAsync("Expected test failure", ex.Message, "OK");
             // To add exception details to the diagnostic report, we need to rethrow the exception so that it is caught by the global exception handler.
         }
 
@@ -107,9 +106,8 @@ public partial class MainPage : ContentPage
         {
             await diagnosticBridge.InvokeJavaScriptTrackedAsync("TestJSLongFunction", [], [], hybridWebView);
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            //await DisplayAlertAsync("Slow-call test failed", ex.Message, "OK");
         }
     }
 
