@@ -25,7 +25,7 @@
 
         <Button
             Text="Send Survey name to Web"
-            Command="{Binding PerformActionCommand}"/>
+            Command="{Binding SendSurveyNameToWebCommand}"/>
         
         <Label x:Name="webMessageLabel"
                Text="Waiting for a message from the web" />

@@ -34,9 +34,9 @@ function focusSurveyNote() {
 }
 
 
-function showNativeMessage(message) {
-    const output = document.getElementById("nativeMessage");
-    output.textContent = message;
+function showSurveyName(surveyName) {
+    const output = document.getElementById("surveyNameOutput");
+    output.textContent = surveyName;
 }
 
 // Handler for the send message from web to .NET

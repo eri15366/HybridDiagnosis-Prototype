@@ -13,7 +13,7 @@
 </body>-->
 <body>
     <h1>Web Playground</h1>
-    <p id="nativeMessage">Waiting for a message from .NET</p>
+    <p id="surveyNameOutput">Waiting for a survey name from .NET</p>
 
     <label for="webMessage">Message to .NET:</label>
     <input type="text" id="webMessage" />
@@ -24,7 +24,7 @@
     <section id="homeScreen">
         <h2>Home</h2>
         <p>Navigate to the input screen</p>
-        <button type="button" onclick="performHeaderAction('next')">
+        <button type="button" onclick="navigateWebScreen('next')">
             Next
         </button>
 
@@ -35,7 +35,7 @@
         <label for="surveyNote">Survey note</label>
         <input id="surveyNote" type="text" />
 
-        <button type="button" onclick="performHeaderAction('back')">
+        <button type="button" onclick="navigateWebScreen('back')">
             Back
         </button>
 
