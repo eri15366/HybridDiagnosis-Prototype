@@ -94,7 +94,8 @@ public partial class MainPage : ContentPage
 
         } catch (Exception ex)
         {
-            await DisplayAlertAsync("Expected test failure", ex.Message, "OK");
+            //await DisplayAlertAsync("Expected test failure", ex.Message, "OK");
+            // To add exception details to the diagnostic report, we need to rethrow the exception so that it is caught by the global exception handler.
         }
 
     }
@@ -108,7 +109,7 @@ public partial class MainPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Slow-call test failed", ex.Message, "OK");
+            //await DisplayAlertAsync("Slow-call test failed", ex.Message, "OK");
         }
     }
 
