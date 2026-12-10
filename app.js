@@ -1,6 +1,6 @@
 
 
-function showMessage(message) {
-    const output = document.getElementById("nativeMessage");
-    output.textContent = message;
+function showSurveyName(surveyName) {
+    const output = document.getElementById("surveyNameOutput");
+    output.textContent = surveyName;
 }
