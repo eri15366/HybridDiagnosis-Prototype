@@ -12,16 +12,23 @@ public partial class MainPage : ContentPage
 
     private readonly DiagnosticBridge diagnosticBridge;
 
+    private readonly DiagnosticService diagnosticService;
+    private int lastSeenLogNumber;
+    private bool watchingDiagnostics;
+
     public MainPage()
     {
         InitializeComponent();
 
         diagnosticBridge = IPlatformApplication.Current?.Services.GetRequiredService<DiagnosticBridge>() ?? throw new InvalidOperationException("Application services unavailable.");
 
+        diagnosticService = AppServices.GetRequiredService<DiagnosticService>();
 
         BindingContext = this;
 
         var receiver = AppServices.GetRequiredService<WebMessageReceiver>();
+
+    
 
         receiver.MessageHandler = ReceiveMessageAsync;
 
@@ -36,7 +43,7 @@ public partial class MainPage : ContentPage
         webView.SetInvokeJavaScriptTarget<IWebMessageReceiver>(receiver, WebJsonContext.Default);
     }
 
-    
+
     public Task ReceiveMessageAsync(string message)
     {
         return Dispatcher.DispatchAsync(() => webMessageLabel.Text = message);
@@ -112,7 +119,7 @@ public partial class MainPage : ContentPage
     }
 
     // Check if WebView 2 and then OpenDevTools when Navigation begins (web view begins loading page)
-    #if WINDOWS && DEBUG
+#if WINDOWS && DEBUG
     private void OpenDevToolsOnFirstNavigation(object? sender, EventArgs e)
     {
         if (sender is HybridWebView webView && webView.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.WebView2 platformView)
@@ -128,5 +135,53 @@ public partial class MainPage : ContentPage
             view.CoreWebView2.OpenDevToolsWindow();
         }
     }
-    #endif
+#endif
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        lastSeenLogNumber = diagnosticService.Events.LastOrDefault()?.LogNumber ?? 0;
+        demoStatusLabel.IsVisible = false;
+        watchingDiagnostics = true;
+        diagnosticService.EventsChanged += OnDiagnosticEventsChanged;
+    }
+
+    protected override void OnDisappearing()
+    {
+        watchingDiagnostics = false;
+        diagnosticService.EventsChanged -= OnDiagnosticEventsChanged;
+
+        base.OnDisappearing();
+    }
+
+    private async void OnDiagnosticEventsChanged(object? sender, EventArgs e)
+    {
+        await Dispatcher.DispatchAsync(() =>
+        {
+            if (!watchingDiagnostics)
+            {
+                return;
+            }
+
+            var events = diagnosticService.Events;
+            if (events.Count == 0)
+            {
+                demoStatusLabel.IsVisible = false;
+                return;
+            }
+
+            var failure = events.LastOrDefault(entry =>
+                entry.LogNumber > lastSeenLogNumber && entry.DiagnosticPhase == Phase.Failed);
+
+            lastSeenLogNumber = events[^1].LogNumber;
+
+            if (failure is not null)
+            {
+                demoStatusLabel.Text =
+                    $"{failure.Source} · {failure.Operation} — Failed. See diagnostics.";
+                demoStatusLabel.IsVisible = true;
+            }
+        });
+    }
 }

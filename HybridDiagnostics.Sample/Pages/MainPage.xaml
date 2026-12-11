@@ -32,6 +32,8 @@
                Text="Waiting for a message from the web" />
 
         <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="Center">
+            
+            
             <Button
                 Text="Go to Web Input"
                 Command="{Binding WebNextCommand}"
@@ -53,6 +55,8 @@
                 Margin="4" />
             
         </FlexLayout>
+
+        <Label x:Name="demoStatusLabel" />
 
         <!--<HorizontalStackLayout Spacing="12">
             
