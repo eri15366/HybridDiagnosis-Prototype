@@ -1,5 +1,8 @@
 ﻿<ContentPage x:Class="HybridDiagnostics.Sample.MainPage"
              x:Name="mainPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Diagnostics" Clicked="OpenDiagnosticsOnClick" />
+    </ContentPage.ToolbarItems>
     <!--x:Name="mainPage">-->
 
     <ContentPage.Resources>

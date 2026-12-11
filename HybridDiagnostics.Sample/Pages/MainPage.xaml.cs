@@ -1,7 +1,9 @@
 ﻿
 using CommunityToolkit.Mvvm.Input;
+using HybridDiagnostics.Sample.Pages;
 using HybridDiagnostics.Sample.Web;
 using HybridDiagnostics.src;
+using DiagnosticPhase = HybridDiagnostics.src.Phase;
 
 namespace HybridDiagnostics.Sample;
 
@@ -172,7 +174,7 @@ public partial class MainPage : ContentPage
             }
 
             var failure = events.LastOrDefault(entry =>
-                entry.LogNumber > lastSeenLogNumber && entry.DiagnosticPhase == Phase.Failed);
+                entry.LogNumber > lastSeenLogNumber && entry.DiagnosticPhase == DiagnosticPhase.Failed);
 
             lastSeenLogNumber = events[^1].LogNumber;
 
@@ -183,5 +185,10 @@ public partial class MainPage : ContentPage
                 demoStatusLabel.IsVisible = true;
             }
         });
+    }
+
+    private async void OpenDiagnosticsOnClick(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(DiagnosticsPage));
     }
 }

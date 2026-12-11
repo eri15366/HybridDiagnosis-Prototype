@@ -1,49 +1,68 @@
-<ContentView x:Class="HybridDiagnostics.src.DiagnosticView"
-             xmlns:diagnostics="clr-namespace:HybridDiagnostics.src"
-             x:Name="diagnosticRoot">
-    
+<ContentView
+    x:Class="HybridDiagnostics.src.DiagnosticView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:diagnostics="clr-namespace:HybridDiagnostics.src"
+    x:Name="diagnosticRoot">
+
     <Grid RowDefinitions="Auto,Auto,Auto,*">
         <Button Text="Clear" Clicked="OnClearClicked" />
 
-        <Picker x:Name ="severityPicker"
-                Grid.Row="1"
-                Title="Severity"
-                SelectedIndexChanged="OnFilterChanged"
-                IsEnabled="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}">
-        </Picker>
+        <Picker
+            x:Name="severityPicker"
+            Grid.Row="1"
+            Title="Severity"
+            SelectedIndexChanged="OnFilterChanged"
+            IsEnabled="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}" />
 
-        <Picker x:Name ="phasePicker"
+        <Picker
+            x:Name="phasePicker"
             Grid.Row="2"
             Title="Phase"
             SelectedIndexChanged="OnFilterChanged"
-            IsEnabled="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}">
-        </Picker>
+            IsEnabled="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}" />
 
-        <CollectionView x:Name="eventList" SelectionMode="None" Grid.Row="3">
-                        
+        <CollectionView
+            x:Name="eventList"
+            Grid.Row="3"
+            SelectionMode="None">
+
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="diagnostics:DiagnosticEvent">
-                    
-                    
                     <Grid
                         Padding="10"
-                        ColumnDefinitions="Auto,*, Auto"
-                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                        ColumnDefinitions="Auto,*"
+                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                         ColumnSpacing="10"
                         RowSpacing="4">
 
-                        <Label Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding LogNumber, StringFormat='Log #{0}'}" />
-                        <Button Grid.Row="0" Grid.Column="2" Text="Back to all call" Command="{Binding ReturnToCallsCommand, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}" 
-                                IsVisible="{Binding IsShowingSingleCall, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"/>
-                        
+                        <Grid Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label
+                                Text="{Binding LogNumber, StringFormat='Log #{0}'}"
+                                VerticalOptions="Center" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="Back to all calls"
+                                Command="{Binding ReturnToCallsCommand, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"
+                                IsVisible="{Binding IsShowingSingleCall, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}" />
+                        </Grid>
+
                         <Label Grid.Row="1" Text="Timestamp" />
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Timestamp, StringFormat='{0:HH:mm:ss.fff}'}" />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="{Binding Timestamp, StringFormat='{0:HH:mm:ss.fff}'}" />
 
                         <Label Grid.Row="2" Text="Source" />
                         <Label Grid.Row="2" Grid.Column="1" Text="{Binding Source}" />
 
                         <Label Grid.Row="3" Text="Operation" />
-                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding Operation}" />
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Text="{Binding Operation}"
+                            LineBreakMode="CharacterWrap" />
 
                         <Label Grid.Row="4" Text="Phase" />
                         <Label Grid.Row="4" Grid.Column="1" Text="{Binding DiagnosticPhase}" />
@@ -55,43 +74,40 @@
                             <HorizontalStackLayout Spacing="6">
                                 <CheckBox x:Name="showMessage" />
                                 <Label Text="Show message" VerticalOptions="Center" />
-
                             </HorizontalStackLayout>
 
                             <Label
                                 Text="{Binding Message}"
                                 IsVisible="{Binding IsChecked, Source={x:Reference showMessage}, x:DataType=CheckBox}"
                                 LineBreakMode="WordWrap" />
-
                         </VerticalStackLayout>
 
                         <Label Grid.Row="7" Text="Call ID" />
-                        <Label Grid.Row="7" Grid.Column="1" Text="{Binding CallId}" />
-                        <Button Text="Show relevant call logs"
-                                Command="{Binding ShowCallCommand, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"
-                                CommandParameter="{Binding CallId}"
-                                Grid.Row="7"
-                                Grid.Column="2"
-                                IsVisible="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"/>
-
+                        <Label
+                            Grid.Row="7"
+                            Grid.Column="1"
+                            Text="{Binding CallId}"
+                            LineBreakMode="CharacterWrap" />
 
                         <Label Grid.Row="8" Text="Severity" />
                         <Label Grid.Row="8" Grid.Column="1" Text="{Binding DiagnosticSeverity}" />
 
-                        <BoxView Grid.Row="9"
-                                 Grid.ColumnSpan="3"
-                                 HeightRequest="1"
-                                 Margin="0,40,0,0"
-                                 Color="{AppThemeBinding Light=Black,Dark=White}"
-                                 />
+                        <Button
+                            Grid.Row="9"
+                            Grid.ColumnSpan="2"
+                            Text="Show this call"
+                            Command="{Binding ShowCallCommand, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}"
+                            CommandParameter="{Binding CallId}"
+                            IsVisible="{Binding IsShowingAllCalls, Source={x:Reference diagnosticRoot}, x:DataType=diagnostics:DiagnosticView}" />
 
+                        <BoxView
+                            Grid.Row="10"
+                            Grid.ColumnSpan="2"
+                            HeightRequest="1"
+                            Color="{AppThemeBinding Light=Black, Dark=White}" />
                     </Grid>
-
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-            
         </CollectionView>
-            
-
     </Grid>
 </ContentView>

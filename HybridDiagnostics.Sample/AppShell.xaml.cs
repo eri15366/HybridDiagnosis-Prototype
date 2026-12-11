@@ -14,6 +14,7 @@ namespace HybridDiagnostics.Sample
             Routing.RegisterRoute(nameof(SurveyListPage), typeof(SurveyListPage));
             Routing.RegisterRoute(nameof(AddSurveyPage), typeof(AddSurveyPage));
             Routing.RegisterRoute(nameof(SurveyPage), typeof(SurveyPage));
+            Routing.RegisterRoute(nameof(DiagnosticsPage), typeof(DiagnosticsPage));
         }
     }
 }
