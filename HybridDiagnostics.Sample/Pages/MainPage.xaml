@@ -3,7 +3,6 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Diagnostics" Clicked="OpenDiagnosticsOnClick" />
     </ContentPage.ToolbarItems>
-    <!--x:Name="mainPage">-->
 
     <ContentPage.Resources>
         <x:Double x:Key="defaultLabelFontSize">22</x:Double>
@@ -17,68 +16,72 @@
 
 
     </ContentPage.Resources>
-
-    <VerticalStackLayout
-        Padding="30"
-        Spacing="20">
-
-        <Entry
-            Placeholder="Survey name"
-            Text="{Binding SurveyName}" 
-            FontSize="{StaticResource defaultEntryFontSize}" />
-
-        <Button
-            Text="Send Survey name to Web"
-            Command="{Binding SendSurveyNameToWebCommand}"/>
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto" RowSpacing="12">
         
-        <Label x:Name="webMessageLabel"
-               Text="Waiting for a message from the web" />
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="15"
+            Grid.Row="0">
 
-        <FlexLayout Direction="Row" Wrap="Wrap" JustifyContent="Center">
-            
-            
+            <Label Text="Native (.NET)" FontSize="30" FontAttributes="Bold"/>
+
+
+            <Entry
+                Placeholder="Survey name"
+                Text="{Binding SurveyName}" 
+                FontSize="{StaticResource defaultEntryFontSize}" />
+
             <Button
-                Text="Go to Web Input"
-                Command="{Binding WebNextCommand}"
-                Margin="4" />
+                Text="Send Survey name to Web"
+                Command="{Binding SendSurveyNameToWebCommand}"/>
+        
+            <Label x:Name="webMessageLabel"
+                   Text="Waiting for a message from the web" />
 
-                        <Button
-                Text="Go back to Web Home"
-                Command="{Binding WebBackCommand}" 
-                Margin="4" />
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="8"
+                RowSpacing="8">
 
-                        <Button
-                Text="Test throwing Javascript error" 
-                Command="{Binding TestJsErrorCallCommand}"
-                Margin="4" />
+                <Button
+                    Text="Web input"
+                    Command="{Binding WebNextCommand}" />
 
-                        <Button
-                Text="Test slow-call .NET to js"
-                Command="{Binding TestSlowCallCommand}" 
-                Margin="4" />
-            
-        </FlexLayout>
+                <Button
+                    Grid.Column="1"
+                    Text="Web home"
+                    Command="{Binding WebBackCommand}" />
 
-        <Label x:Name="demoStatusLabel" />
+                <Button
+                    Grid.Row="1"
+                    Text="Throw JS error"
+                    Command="{Binding TestJsErrorCallCommand}" />
 
-        <!--<HorizontalStackLayout Spacing="12">
-            
+                <Button
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Text="Slow JS call"
+                    Command="{Binding TestSlowCallCommand}" />
+            </Grid>
 
-        </HorizontalStackLayout>-->
+            <Label x:Name="demoStatusLabel"
+                       IsVisible="False"
+                       LineBreakMode="WordWrap" />
+        </VerticalStackLayout>
         
         <HybridWebView
             x:Name="hybridWebView"
             FlowDirection="LeftToRight"
             HybridRoot="assets"
             DefaultFile="index.html"
-            HeightRequest="300"
-            >
+            Grid.Row="1">
 
         </HybridWebView>
 
-        <Button 
+        <Button
             Text="Focus"
             Command="{Binding FocusWebCommand}" />
-        
-    </VerticalStackLayout>
+
+    </Grid>
 </ContentPage>

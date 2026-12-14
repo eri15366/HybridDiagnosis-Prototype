@@ -7,18 +7,22 @@
     <script src="navigation.js" defer></script>
     <script src="diagnostics.js" defer></script>
     <script src="app.js" defer></script>
+
+    <style>
+        button {
+            padding: 10px 10px;
+        }
+    </style>
 </head>
-<!--<body>
-    <h1>Web page loaded</h1>
-</body>-->
+
 <body>
-    <h1>Web Playground</h1>
+    <h1>Web View (JavaScript)</h1>
     <p id="surveyNameOutput">Waiting for a survey name from .NET</p>
 
     <label for="webMessage">Message to .NET:</label>
     <input type="text" id="webMessage" />
 
-    <button id="sendToNative" type="button">Send to .NET</button>
+    <button id="sendToNative" type="button" padding>Send to .NET</button>
     <p id="sendStatus" role="status"></p>
 
     <section id="homeScreen">
