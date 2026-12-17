@@ -6,7 +6,7 @@
         status.textContent = "Unexpected: test returned without an error.";
 
     } catch (error) {
-        status.textContent = `Expected .NET failure: ${String(error)}`;
+        status.textContent = "The .NET test threw as intended. See Diagnostics for details.";
     }
     
 }

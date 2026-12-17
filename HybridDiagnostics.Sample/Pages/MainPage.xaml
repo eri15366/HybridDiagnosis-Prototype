@@ -16,14 +16,13 @@
 
 
     </ContentPage.Resources>
-    <Grid Padding="20" RowDefinitions="Auto,*,Auto" RowSpacing="12">
+    <Grid Padding="20,8,20,20" RowDefinitions="Auto,*,Auto" RowSpacing="6">
         
         <VerticalStackLayout
-            Padding="20"
-            Spacing="15"
+            Spacing="10"
             Grid.Row="0">
 
-            <Label Text="Native (.NET)" FontSize="30" FontAttributes="Bold"/>
+            <Label Text="Native (.NET)" FontSize="25" FontAttributes="Bold"/>
 
 
             <Entry
@@ -35,8 +34,7 @@
                 Text="Send Survey name to Web"
                 Command="{Binding SendSurveyNameToWebCommand}"/>
         
-            <Label x:Name="webMessageLabel"
-                   Text="Waiting for a message from the web" />
+            <Label x:Name="webMessageLabel" Text="Waiting for a message from the web" />
 
             <Grid
                 ColumnDefinitions="*,*"
@@ -65,9 +63,7 @@
                     Command="{Binding TestSlowCallCommand}" />
             </Grid>
 
-            <Label x:Name="demoStatusLabel"
-                       IsVisible="False"
-                       LineBreakMode="WordWrap" />
+            <Label x:Name="demoStatusLabel" Text=" " MaxLines="1" LineBreakMode="TailTruncation" />
         </VerticalStackLayout>
         
         <HybridWebView
@@ -81,7 +77,8 @@
 
         <Button
             Text="Focus"
-            Command="{Binding FocusWebCommand}" />
+            Command="{Binding FocusWebCommand}" 
+            Grid.Row="2"/>
 
     </Grid>
 </ContentPage>
